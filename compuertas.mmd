@@ -1,0 +1,29 @@
+classDiagram
+    class CompuertaLogica {
+        + Inputs: List[CompuertaLogica/Valor]
+        + AddInput(input: CompuertaLogica/Valor): void
+        + Evaluar(): bool
+    }
+
+    class CompuertaAND {
+        + Evaluar(): bool
+    }
+
+    class CompuertaOR {
+        + Evaluar(): bool
+    }
+
+    class CompuertaNOT {
+        + Evaluar(): bool
+    }
+
+    class Valor {
+        + valor: bool
+        + GetValor(): bool
+    }
+
+    CompuertaLogica <|-- CompuertaAND
+    CompuertaLogica <|-- CompuertaOR
+    CompuertaLogica <|-- CompuertaNOT
+
+    CompuertaLogica --> Valor : usa
